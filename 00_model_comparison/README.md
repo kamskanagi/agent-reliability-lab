@@ -100,5 +100,3 @@ By slice, qwen2.5:14b solved 3/3 `multi_issue` and 3/3 `high_stakes` cases. Ever
 ## Try another experiment
 
 - → [Prompt regression](../01_prompt_regression/)
-- → [Cost & latency benchmarks](../09_cost_latency_benchmarks/)
-- → [Hallucination detection](../03_hallucination_detection/)

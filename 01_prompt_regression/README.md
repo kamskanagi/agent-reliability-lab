@@ -148,5 +148,3 @@ The same 7b replies, scored with code fences stripped (diagnosis only):
 ## Try another experiment
 
 - → [Model comparison on your own eval set](../00_model_comparison/)
-- → [Hallucination detection](../03_hallucination_detection/)
-- → [Tool-call failures](../04_tool_call_failures/)
