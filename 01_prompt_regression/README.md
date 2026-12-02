@@ -11,22 +11,9 @@ The only safe way to ship a prompt change is to diff it case by case against the
 
 ## Architecture
 
-```
-prompts/v1.txt (baseline) ─┐
-                           ├─► run.py ──► LiteLLM ──► one model, both prompts, same cases
-prompts/v2.txt (candidate)─┘     │
-evalset.jsonl ───────────────────┤
-                                 ├─ parse_output()  strict: the whole reply must be one JSON object
-                                 ├─ grade()         vendor / invoice_date / total / currency vs expected
-                                 │
-                                 ├─► report: accuracy + 95% CI, format validity, per-field accuracy,
-                                 │           accuracy per slice,
-                                 │           FIXED cases, REGRESSED cases (with the field that broke),
-                                 │           exact McNemar test on the flips,
-                                 │           content regressions hidden behind a format change
-                                 ├─► results.jsonl (per case, for reading failures by hand)
-                                 └─► exit code 1 if regressed > --max-regressions  (the CI gate)
-```
+![Prompt regression tester architecture](architecture.svg)
+
+Editable source: [`architecture.excalidraw`](architecture.excalidraw) (open it at [excalidraw.com](https://excalidraw.com)).
 
 ## Experiment
 
