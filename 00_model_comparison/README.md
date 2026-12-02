@@ -12,17 +12,9 @@ The only number that tells you which model to ship is the one measured on your o
 
 ## Architecture
 
-```
-evalset.jsonl ──► run.py ──► LiteLLM ──► any model (API or local Ollama)
-                    │
-                    ├─ parse_output()  strict: the whole reply must be one JSON object
-                    ├─ grade()         category + priority vs expected label
-                    │
-                    ├─► report: accuracy + 95% CI, format validity, per-field accuracy,
-                    │           p50/p95 latency, $/1k calls, API errors,
-                    │           accuracy per slice, head-to-head disagreements
-                    └─► results.jsonl (per case, for reading failures by hand)
-```
+![Model comparison architecture](architecture.svg)
+
+Editable source: [`architecture.excalidraw`](architecture.excalidraw) (open it at [excalidraw.com](https://excalidraw.com)).
 
 ## Experiment
 
